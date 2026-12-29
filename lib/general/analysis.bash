@@ -60,8 +60,8 @@ write_json() {
 
 # ------------------------------------------------------------
 analyze() {
-    local in_dir=$1 out_dir=$2 snake_slug=$3
-    local filename="$in_dir/${snake_slug}.sh"
+    local in_dir=$1 out_dir=$2 solution_file=$3
+    local filename="$in_dir/$solution_file"
     local general_comments=()
     local IFS=,
 

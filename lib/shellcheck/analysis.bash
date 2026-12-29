@@ -5,7 +5,7 @@
 set -e
 
 analyze() {
-    local in_dir=$1 out_dir=$2 snake_slug=$3
+    local in_dir=$1 out_dir=$2 solution_file=$3
     local opts=(
         "--shell=bash"
         "--external-sources"
@@ -15,7 +15,7 @@ analyze() {
     )
     (
         cd "$in_dir" > /dev/null || exit 1
-        shellcheck "${opts[@]}" "${snake_slug}.sh"
+        shellcheck "${opts[@]}" "$solution_file"
     ) \
     | tee "$out_dir/analysis.out" \
     | ruby bin/process-shellcheck-output.rb \
